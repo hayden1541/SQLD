@@ -167,7 +167,14 @@ function predict(sims) {
   const gain = W.map(x => ({ c: x.c, g: x.k * (1 - x.p) * 2, n: x.n })).sort((x, y) => y.g - x.g);
   return { s1: exp1, s2: exp2, tot: exp1 + exp2, pass: pass / sims, cov, gain };
 }
+// 기록이 이만큼 쌓이기 전에는 예상 점수를 숨김 (기록 0이면 모든 개념이 기본값 45%라 누구나 45점으로 나옴)
+const PRED_MIN = 20;
+function predReady() { return Object.keys(S.att).length >= PRED_MIN; }
 function predCard(full) {
+  if (!predReady()) { const n = Object.keys(S.att).length;
+    return `<div class="card predcard"><div class="top"><b>예상 점수</b><span class="sub">${n} / ${PRED_MIN}문제</span></div>
+    <div class="sub" style="margin-top:8px">문제를 ${PRED_MIN}개 이상 풀면 개념별 정답률로 예상 점수와 합격 가능성을 계산해 드려요.</div>
+    <div class="bar" style="margin-top:10px"><i style="width:${n / PRED_MIN * 100}%"></i></div></div>`; }
   const p = predict(full ? 4000 : 1500), r = x => Math.round(x);
   const low = p.cov < 0.5;
   return `<div class="card predcard" ${full ? '' : `onclick="go('stats')" style="cursor:pointer"`}><div class="top"><b>예상 점수</b><span class="sub">${low ? '데이터가 적어 참고용' : `출제 비중 반영 · 근거 ${Math.round(p.cov * 100)}%`}</span></div>
@@ -599,8 +606,9 @@ function home() {
   : `<div class="card sub">지금은 풀 문제가 없어요. 문제 탭에서 골라 풀어 보세요.</div>`}
   <div class="tdline"><span class="sub">오늘 ${td.n}문제${td.n >= goal ? ' · 목표 달성' : ` / 목표 ${goal}`}${sk ? ` · ${sk}일 연속` : ''}</span><button class="whytog" onclick="recHelp()">어떻게 고르나요?</button></div>
   ${rp || rw ? `<div class="list resume">${rp ? `<div class="it" onclick="resumeQS('practice')"><span>풀던 문제 이어서 <span class="sub">${esc(rp.r.title)}</span></span><span class="sub">${rp.left}문제 남음 ›</span></div>` : ''}${rw ? `<div class="it" onclick="resumeQS('wrong')"><span>풀던 오답 이어서 <span class="sub">${esc(rw.r.title)}</span></span><span class="sub">${rw.left}문제 남음 ›</span></div>` : ''}</div>` : ''}
-  <div class="score predcard" onclick="go('stats')"><span>지금 시험을 보면 <b class="${pr.tot >= 60 ? '' : 'bad'}">${Math.round(pr.tot)}점</b></span><span class="sub">합격 가능성 ${Math.round(pr.pass * 100)}% ›</span></div>
-  ${g && g.g >= 0.5 ? `<div class="gainline sub">점수 올리기 좋은 개념: <a onclick="go('concept',{id:'${g.c}'})">${esc(CMAP[g.c].name)}</a> +${g.g.toFixed(1)}점</div>` : ''}
+  ${predReady() ? `<div class="score predcard" onclick="go('stats')"><span>지금 시험을 보면 <b class="${pr.tot >= 60 ? '' : 'bad'}">${Math.round(pr.tot)}점</b></span><span class="sub">합격 가능성 ${Math.round(pr.pass * 100)}% ›</span></div>`
+  : `<div class="score predcard"><span>지금 시험을 보면 <b>?</b></span><span class="sub">${Object.keys(S.att).length} / ${PRED_MIN}문제 풀면 계산돼요</span></div>`}
+  ${predReady() && g && g.g >= 0.5 ? `<div class="gainline sub">점수 올리기 좋은 개념: <a onclick="go('concept',{id:'${g.c}'})">${esc(CMAP[g.c].name)}</a> +${g.g.toFixed(1)}점</div>` : ''}
   </div><div class="hr">
   <h2>전체 노선도 <span class="sub">개념 ${CONCEPTS.length}개</span></h2>
   ${routeMap()}
