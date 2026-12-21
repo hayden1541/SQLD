@@ -58,8 +58,8 @@ const CMAP = {}; CONCEPTS.forEach(c => { CMAP[c.id] = c; });
 const BY_C = {}; BANK.forEach(q => { (BY_C[q.c] = BY_C[q.c] || []).push(q.id); });
 const DLABEL = ['', '초급', '중급', '고급', '실전'];
 const GRP = q => q.src.startsWith('핵심기출') ? 'k' : q.src === '실전형' ? 'x' : q.src === '노랭이 스타일' ? 'y' : q.src.startsWith('기출변형') ? 'g' : 'b';
-const srcLabel = t => t.replace(/^핵심기출/, '공식 문제집').replace(/^기출변형/, '기출 응용').replace(/^실전형$/, '복합 실전').replace(/^노랭이 스타일$/, '단원별 연습');
-const GLABEL = { a: '전체', b: '개념 다지기', g: '기출 응용', x: '복합 실전', y: '단원별 연습', k: '공식 문제집' };
+const srcLabel = t => t.replace(/^핵심기출/, '실전 응용').replace(/^기출변형/, '기출 응용').replace(/^실전형$/, '복합 실전').replace(/^노랭이 스타일$/, '단원별 연습');
+const GLABEL = { a: '전체', b: '개념 다지기', g: '기출 응용', x: '복합 실전', y: '단원별 연습', k: '실전 응용' };
 const ROUNDS = [...new Set(BANK.filter(q => q.src.startsWith('기출변형')).map(q => +q.src.match(/(\d+)회/)[1]))].sort((a, b) => a - b);
 const MK = ['①', '②', '③', '④'];
 const EMP_ROWS = [
@@ -660,14 +660,14 @@ function practice() {
   const blk = (name, right, desc, body) => `<div class="pk"><div class="top"><b>${name}</b><span class="sub">${right}</span></div>${desc ? `<div class="sub pkd">${desc}</div>` : ''}<div class="rounds">${body}</div></div>`;
   const ch = (l, f, on, dis) => `<button class="chip ${on ? 'on' : ''}" ${dis ? 'disabled' : ''} onclick="${f}">${l}</button>`;
   const K = of('k'), ks = k => K.filter(q => q.src.startsWith('핵심기출 · ' + k + '과목'));
-  const kch = k => { const l = ks(k), s = sv(l), part = s && s < l.length; return ch(`${k}과목 순서대로 <span class="o">${s}/${l.length}</span>`, `startPractice({g:'k',ks:${k},n:999,order:'seq',un:${part ? 1 : 0},title:'공식 문제집 ${k}과목${part ? ' 남은 문제' : ''}'})`, s === l.length); };
+  const kch = k => { const l = ks(k), s = sv(l), part = s && s < l.length; return ch(`${k}과목 순서대로 <span class="o">${s}/${l.length}</span>`, `startPractice({g:'k',ks:${k},n:999,order:'seq',un:${part ? 1 : 0},title:'실전 응용 ${k}과목${part ? ' 남은 문제' : ''}'})`, s === l.length); };
   const rch = r => { const l = BANK.filter(q => q.src.startsWith('기출변형 · ' + r + '회')), s = sv(l), part = s && s < l.length; return ch(`${r}회 <span class="o">${s}/${l.length}</span>`, `startPractice({rd:${r},n:99,order:'seq',un:${part ? 1 : 0},title:'${r}회 ${part ? '남은 문제' : '기출 응용'}'})`, s === l.length); };
   const mix = (g, l) => `<button class="chip mx" onclick="startPractice({g:'${g}',n:20,order:'new',title:'${l}'})">섞어서 20문항</button>`;
   return `<h1>문제</h1><div class="sub">전체 ${BANK.length}문항 · 안 푼 문제 ${un.length}개 · 채점 기준 Oracle 19c 이하(시험 기준)</div>
   <div class="pks">
   ${(() => { const d = BANK.filter(q => S.att[q.id]).length; return d ? blk('푼 범위 랜덤 복습', d + '문제 풀었음', '지금까지 나간 단원을 골라 무작위로 다시 풀어요', `<button class="chip mx" onclick="rvQuick()">나간 단원에서 50문항</button><button class="chip" onclick="rvOpen()">단원 고르기</button>`) : ''; })()}
   ${blk('안 푼 문제', un.length + '개', '', un.length ? `<button class="chip mx" onclick="startPractice({un:1,n:20,order:'rand',title:'안 푼 문제'})">섞어서 20문항</button>` + ['k', 'b', 'g', 'x', 'y'].map(k => [k, GLABEL[k]]).map(([k, l]) => ch(`${l} <span class="o">${ug(k)}</span>`, `startPractice({un:1,g:'${k}',n:20,order:'rand',title:'안 푼 ${l}'})`, 0, !ug(k))).join('') : '<span class="sub">모든 문제를 한 번씩 풀었어요.</span>')}
-  ${K.length ? blk('공식 문제집', `${sv(K)} / ${K.length}`, 'SQL 자격검정 실전문제 수록 문제 · 정답은 답지 기준, 해설과 보기별 오답 이유는 새로 정리', mix('k', '공식 문제집') + kch(1) + kch(2)) : ''}
+  ${K.length ? blk('실전 응용', `${sv(K)} / ${K.length}`, '실전문제집 출제 범위를 바탕으로 지문·보기·데이터를 바꿔 다시 쓴 문제 · 해설과 보기별 오답 이유 포함', mix('k', '실전 응용') + kch(1) + kch(2)) : ''}
   ${blk('기출 응용', `${sv(of('g'))} / ${of('g').length}`, '52~62회 복원 기출의 출제 포인트는 그대로 두고 테이블·숫자·조건을 바꾼 문제. 회차를 누르면 원래 번호 순서로 풀어요.', mix('g', '기출 응용') + ROUNDS.map(rch).join(''))}
   ${blk('복합 실전', `${sv(of('x'))} / ${of('x').length}`, '표 주고 결과 고르기, 결과가 다른 SQL 찾기, 여러 개념 섞기 같은 52~62회 기출 패턴', mix('x', '복합 실전'))}
   ${blk('단원별 연습', `${sv(of('y'))} / ${of('y').length}`, '대표 수험서 단원 순서대로 새로 만든 연습 문제(원문 아님)', mix('y', '단원별 연습'))}
@@ -745,13 +745,13 @@ function kcCard() {
   const all = BANK.filter(q => GRP(q) === 'k'); if (!all.length) return '';
   const subj = k => all.filter(q => q.src.startsWith('핵심기출 · ' + k + '과목'));
   const chip = k => { const ids = subj(k), sv = ids.filter(q => S.att[q.id]).length, part = sv && sv < ids.length;
-    return `<button class="chip ${sv === ids.length ? 'on' : ''}" onclick="startPractice({g:'k',ks:${k},n:999,order:'seq',un:${part ? 1 : 0},title:'공식 문제집 ${k}과목${part ? ' 남은 문제' : ''}'})">${k}과목 순서대로 <span style="opacity:.7">${sv}/${ids.length}</span></button>`; };
-  const dchip = d => { const n = all.filter(q => q.d === d).length; return `<button class="chip" ${n ? '' : 'disabled'} onclick="startPractice({g:'k',d:[${d}],n:20,order:'new',title:'공식 문제집 ${DLABEL[d]}'})">${DLABEL[d]} ${n}</button>`; };
-  return `<div class="card" style="margin-top:10px"><div class="top"><b>공식 문제집 ${all.length}문항</b><span class="sub">${overall(q => GRP(q) === 'k').solved}문항 풀이</span></div>
-    <div class="sub" style="margin:6px 0 10px">SQL 자격검정 공식 문제집 · 1과목 ${subj(1).length} + 2과목 ${subj(2).length}. 정답은 답지 기준, 해설과 보기별 오답 이유는 새로 정리</div>
+    return `<button class="chip ${sv === ids.length ? 'on' : ''}" onclick="startPractice({g:'k',ks:${k},n:999,order:'seq',un:${part ? 1 : 0},title:'실전 응용 ${k}과목${part ? ' 남은 문제' : ''}'})">${k}과목 순서대로 <span style="opacity:.7">${sv}/${ids.length}</span></button>`; };
+  const dchip = d => { const n = all.filter(q => q.d === d).length; return `<button class="chip" ${n ? '' : 'disabled'} onclick="startPractice({g:'k',d:[${d}],n:20,order:'new',title:'실전 응용 ${DLABEL[d]}'})">${DLABEL[d]} ${n}</button>`; };
+  return `<div class="card" style="margin-top:10px"><div class="top"><b>실전 응용 ${all.length}문항</b><span class="sub">${overall(q => GRP(q) === 'k').solved}문항 풀이</span></div>
+    <div class="sub" style="margin:6px 0 10px">실전문제집 범위를 바꿔 다시 쓴 문제 · 1과목 ${subj(1).length} + 2과목 ${subj(2).length}. 해설과 보기별 오답 이유 포함</div>
     <div class="rounds">${chip(1)}${chip(2)}</div>
     <div class="rounds" style="margin-top:4px">${[1, 2, 3, 4].map(dchip).join('')}</div>
-    <button class="btn line" style="margin-top:8px" onclick="startPractice({g:'k',n:20,order:'new',title:'공식 문제집'})">공식 문제집 섞어서 20문항</button></div>`;
+    <button class="btn line" style="margin-top:8px" onclick="startPractice({g:'k',n:20,order:'new',title:'실전 응용'})">실전 응용 섞어서 20문항</button></div>`;
 }
 function conceptRow(c, s) {
   return `<div class="card" onclick="go('concept',{id:'${c.id}'})">
@@ -1816,7 +1816,7 @@ function guidePages() {
       '틀린 문제는 1일·3일·7일 뒤에 다시 나오고, 세 번 맞히면 오답노트에서 빠져요.',
       '"지금 시험을 보면 몇 점"은 개념별 정답률과 실제 출제 비중으로 계산한 예상 점수예요. 누르면 과목별 점수와 점수 올리기 좋은 개념이 나와요.'] },
     { t: '문제 풀기', d: '문제 탭에서 묶음으로 고르거나 조건을 직접 정해 풀어요.', li: [
-      (kc ? '공식 문제집, ' : '') + '개념 다지기, 기출 응용(회차별), 복합 실전, 단원별 연습, 난이도별 묶음이 있어요.',
+      (kc ? '실전 응용, ' : '') + '개념 다지기, 기출 응용(회차별), 복합 실전, 단원별 연습, 난이도별 묶음이 있어요.',
       '채점하면 <b>보기마다 왜 틀렸는지</b>, 핵심개념, 꿀팁이 같이 나와요. 해설 속 파란 문제 번호를 누르면 그 문제를 바로 볼 수 있어요.',
       '맞힌 문제는 <b>확실 · 애매 · 찍음</b>, 틀린 문제는 <b>원인</b>을 눌러 두세요. 찍어서 맞힌 건 모르는 문제로 치고 다시 나와요.',
       '모르는 핵심개념은 칸 오른쪽 위 <b>☆ 다시보기</b>를 눌러 두세요. 오답 탭의 "다시 볼 핵심개념"에 개념별로 모이고, 가려 놓고 외울 수도 있어요.',
