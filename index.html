@@ -556,6 +556,85 @@ table.qt-tb tr:first-child th:first-child{border-top-left-radius:6px}table.qt-tb
 .mm-row.kn .mm-k{color:var(--sub);font-weight:500}
 .mm-hidekn .mm-row.kn{display:none}
 @media(max-width:600px){.mm-row{grid-template-columns:minmax(0,46%) minmax(0,1fr) 34px}.mm-k,.mm-v{font-size:14px;padding:10px}}
+
+/* ───────── NEO redesign · visual layer only (learning logic untouched) ───────── */
+:root[data-design="neo"]{
+  color-scheme:light;
+  --bg:#f4f6fb;--card:#ffffff;--soft:#edf1f8;--ink:#17243a;--sub:#69778d;--line:#e1e7f0;--off:#c4cedc;
+  --pri:#4263eb;--pri-soft:#e9edff;--ok:#159b83;--ok-soft:#e4f7f2;--bad:#df5362;--bad-soft:#fff0f1;
+  --warn:#c78328;--warn-soft:#fff5e7;--code:#f0f3f8;--today:#4263eb;--ln1:#4263eb;--ln2:#159b83;--shadow:0 8px 26px rgba(27,45,79,.055);
+}
+:root[data-design="neo"][data-theme="dark"],:root[data-design="neo"][data-theme="black"]{
+  color-scheme:dark;--bg:#0d1422;--card:#151f31;--soft:#1c2940;--ink:#edf3ff;--sub:#91a1bb;--line:#26354d;--off:#465671;
+  --pri:#8195ff;--pri-soft:#222e55;--ok:#42c9ad;--ok-soft:#173b38;--bad:#ff7885;--bad-soft:#40232e;
+  --warn:#e5ad60;--warn-soft:#3c3020;--code:#1d2a40;--today:#8195ff;--ln1:#8195ff;--ln2:#42c9ad;--shadow:0 10px 28px rgba(0,0,0,.18);
+}
+@media(prefers-color-scheme:dark){:root[data-design="neo"]:not([data-theme]){color-scheme:dark;--bg:#0d1422;--card:#151f31;--soft:#1c2940;--ink:#edf3ff;--sub:#91a1bb;--line:#26354d;--off:#465671;--pri:#8195ff;--pri-soft:#222e55;--ok:#42c9ad;--ok-soft:#173b38;--bad:#ff7885;--bad-soft:#40232e;--warn:#e5ad60;--warn-soft:#3c3020;--code:#1d2a40;--today:#8195ff;--ln1:#8195ff;--ln2:#42c9ad;--shadow:0 10px 28px rgba(0,0,0,.18)}}
+html[data-design="neo"] body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.018em;background:var(--bg)}
+html[data-design="neo"] .wrap{max-width:760px;padding:18px 18px 34px}
+html[data-design="neo"] h1{font-size:29px;font-weight:850;letter-spacing:-1.15px;margin:12px 0 6px}
+html[data-design="neo"] h2{font-size:17px;font-weight:800;letter-spacing:-.45px;margin:25px 0 11px}
+html[data-design="neo"] .sub{font-size:13px;color:var(--sub)}
+html[data-design="neo"] .card,html[data-design="neo"] .route.today,html[data-design="neo"] .pk,html[data-design="neo"] .stp{background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+html[data-design="neo"] .card{padding:17px;margin:12px 0}
+html[data-design="neo"] .dday{align-items:flex-end;gap:12px;margin:16px 0 19px;padding:22px 22px 20px;border-radius:24px;color:#fff;background:linear-gradient(125deg,#253a75 0%,#4263eb 58%,#5a82f5 100%);box-shadow:0 14px 30px rgba(66,99,235,.2);position:relative;overflow:hidden}
+html[data-design="neo"] .dday:after{content:"SQLD";position:absolute;right:13px;top:-18px;font-size:86px;font-weight:900;letter-spacing:-8px;color:rgba(255,255,255,.06);pointer-events:none}
+html[data-design="neo"] .dday b{font-size:47px;font-weight:900;letter-spacing:-2px;line-height:1}
+html[data-design="neo"] .dday .sub{color:rgba(255,255,255,.78);font-weight:600;padding-bottom:4px}
+html[data-design="neo"] .hgrid{gap:20px}
+html[data-design="neo"] .route.today{padding:12px 18px 12px 42px;margin:4px 0 12px}
+html[data-design="neo"] .route:before{left:17px;top:24px;bottom:24px;width:3px;background:linear-gradient(var(--pri),var(--ok));border-radius:5px}
+html[data-design="neo"] .route .st{padding:13px 0;font-size:14px;border-bottom:1px solid var(--line)}
+html[data-design="neo"] .route .st:before{left:-32px;width:13px;height:13px;border-width:3px;border-color:var(--pri)}
+html[data-design="neo"] .route .st b{font-size:17px;font-weight:850}
+html[data-design="neo"] .route .st.end:before{border-color:var(--ok);background:var(--ok)}
+html[data-design="neo"] .btn{border-radius:13px;padding:14px 16px;background:linear-gradient(110deg,#4263eb,#547af4);box-shadow:0 7px 16px rgba(66,99,235,.18);font-weight:750;letter-spacing:-.2px}
+html[data-design="neo"] .btn.go{border-radius:14px}
+html[data-design="neo"] .btn.ghost{background:var(--pri-soft);color:var(--pri);box-shadow:none}
+html[data-design="neo"] .btn.line{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+html[data-design="neo"] .icon-btn{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--ink)}
+html[data-design="neo"] .chip{background:var(--soft);border:1px solid transparent;border-radius:10px;padding:8px 12px;font-weight:600}
+html[data-design="neo"] .chip.on{background:var(--pri);color:#fff}
+html[data-design="neo"] .chip.c{background:var(--pri-soft);color:var(--pri)}
+html[data-design="neo"] .score{background:linear-gradient(120deg,var(--pri-soft),var(--card));border:1px solid var(--line);border-radius:16px;padding:15px 17px;margin-top:16px}
+html[data-design="neo"] .score b{font-size:27px;color:var(--pri)}
+html[data-design="neo"] .bar{height:9px;border-radius:99px;background:var(--soft)}
+html[data-design="neo"] .bar i{border-radius:99px;background:linear-gradient(90deg,var(--pri),#7f9aff)}
+html[data-design="neo"] .ln{padding:12px 14px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:10px 0}
+html[data-design="neo"] .lname{margin:2px 0 11px;font-weight:750}
+html[data-design="neo"] .lchip{border-radius:8px;background:var(--pri-soft);color:var(--pri);padding:4px 8px;margin-right:8px}
+html[data-design="neo"] .dots i{box-shadow:0 0 0 3px var(--card);margin:4px 5px}
+html[data-design="neo"] .legend{font-size:11.5px;gap:7px 13px}
+html[data-design="neo"] .list .it{padding:14px 4px;border-bottom-color:var(--line)}
+html[data-design="neo"] .list.links{padding:2px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+html[data-design="neo"] .pk{padding:16px 17px;margin:12px 0}
+html[data-design="neo"] .opt{border:1px solid var(--line);border-radius:14px;padding:14px 13px;margin:9px 0;background:var(--card)}
+html[data-design="neo"] .opt.sel{border:1.5px solid var(--pri);background:var(--pri-soft)}
+html[data-design="neo"] .opt.right{border:1.5px solid var(--ok);background:var(--ok-soft)}
+html[data-design="neo"] .opt.wrong{border:1.5px solid var(--bad);background:var(--bad-soft)}
+html[data-design="neo"] .opt .n{background:var(--soft);border:0;color:var(--sub)}
+html[data-design="neo"] .q{font-size:18px;line-height:1.65;letter-spacing:-.3px}
+html[data-design="neo"] pre.code,html[data-design="neo"] .qt,html[data-design="neo"] .qbox{border-radius:13px;border:1px solid var(--line)}
+html[data-design="neo"] .exp,html[data-design="neo"] .exp.ok,html[data-design="neo"] .exp.no{padding:13px 15px;border:0;border-radius:13px;background:var(--ok-soft)}
+html[data-design="neo"] .exp.no{background:var(--bad-soft)}
+html[data-design="neo"] .tabbar{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:19px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(24,38,65,.13);padding:5px 5px calc(5px + env(safe-area-inset-bottom));overflow:hidden}
+html[data-design="neo"] .tabbar button{font-size:10.5px;font-weight:650;padding:7px 0 5px;gap:4px;border-radius:13px}
+html[data-design="neo"] .tabbar button.on{color:var(--pri);background:var(--pri-soft)}
+html[data-design="neo"] .tabbar svg{width:21px;height:21px}
+html[data-design="neo"] body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+html[data-design="neo"] .chead{margin:calc(-18px - env(safe-area-inset-top)) -18px 0;padding:calc(18px + env(safe-area-inset-top)) 18px 10px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html[data-design="neo"] .sheet{border:1px solid var(--line);border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.12)}
+html[data-design="neo"] input,html[data-design="neo"] select,html[data-design="neo"] textarea{border-radius:12px;border-color:var(--line);background:var(--card)}
+html[data-design="neo"] .seg{background:var(--soft);border-radius:13px;padding:4px}
+html[data-design="neo"] .seg button{border-radius:10px;font-weight:600}
+html[data-design="neo"] .seg button.on{background:var(--card);color:var(--pri);box-shadow:0 2px 7px rgba(20,35,70,.09)}
+html[data-design="neo"] .stn{padding-top:12px;padding-bottom:12px}
+html[data-design="neo"] .stn .nm{font-weight:650}
+html[data-design="neo"] .toast{border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media(min-width:700px){html[data-design="neo"] .wrap{max-width:1040px;padding:26px 34px 46px}html[data-design="neo"] .chead{margin:calc(-26px - env(safe-area-inset-top)) -34px 0;padding:calc(26px + env(safe-area-inset-top)) 34px 12px}html[data-design="neo"] .dday{padding:26px 30px}html[data-design="neo"] .dday b{font-size:54px}html[data-design="neo"] .card{padding:20px 22px}html[data-design="neo"] .tabbar{left:max(16px,calc(50% - 510px));right:max(16px,calc(50% - 510px));bottom:10px}}
+@media(min-width:1000px){html[data-design="neo"] .wrap{max-width:1180px}html[data-design="neo"] .hgrid{column-gap:28px}html[data-design="neo"] .qa{gap:32px}}
+@media(max-width:380px){html[data-design="neo"] .wrap{padding-left:14px;padding-right:14px}html[data-design="neo"] .chead{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}html[data-design="neo"] .dday b{font-size:40px}html[data-design="neo"] .dday{padding:18px}}
+
 </style>
 </head>
 <body>

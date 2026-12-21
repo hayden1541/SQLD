@@ -8,8 +8,8 @@
 })();
 'use strict';
 var THEMES = [['auto', '자동'], ['light', '화이트'], ['dark', '다크'], ['black', '블랙'], ['paper', '종이']];
-var DESIGNS = [['', '기본', '노선도 디자인 그대로'], ['apple', 'Apple', '아이폰 설정 화면처럼 연회색 바탕에 흰 카드, 파란 알약 버튼'], ['linear', 'Linear', '군더더기 없는 화면에 보라빛 파랑 하나, 덜 둥근 모서리'], ['notion', 'Notion', '살짝 누런 종이 바탕, 주황 메인 버튼에 파랑 강조'], ['wise', 'Wise', '세이지 그린 바탕에 연두 버튼, 크게 둥근 모서리']];
-function designGet() { try { return localStorage.getItem('sqld_design') || ''; } catch (e) { return ''; } }
+var DESIGNS = [['neo', 'Neo', '모던한 잉크 네이비와 일렉트릭 블루, 민트 포인트의 새로운 디자인'], ['', '기본', '노선도 디자인 그대로'], ['apple', 'Apple', '아이폰 설정 화면처럼 연회색 바탕에 흰 카드, 파란 알약 버튼'], ['linear', 'Linear', '군더더기 없는 화면에 보라빛 파랑 하나, 덜 둥근 모서리'], ['notion', 'Notion', '살짝 누런 종이 바탕, 주황 메인 버튼에 파랑 강조'], ['wise', 'Wise', '세이지 그린 바탕에 연두 버튼, 크게 둥근 모서리']];
+function designGet() { try { const v = localStorage.getItem('sqld_design'); return v === null ? 'neo' : v; } catch (e) { return 'neo'; } }
 function designSet(d) { try { localStorage.setItem('sqld_design', d); } catch (e) {} themeApply(themeGet()); render(); }
 function themeApply(t) {
   const r = document.documentElement; if (!t || t === 'auto') delete r.dataset.theme; else r.dataset.theme = t;
